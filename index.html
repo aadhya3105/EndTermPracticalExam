@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family: sans-serif; padding: 20px; background: #f4f6f9;">
+
+    <div style="max-width: 350px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <h3>Marks Calculator</h3>
+        
+        <div id="step1">
+            <p>How many subjects do you have?</p>
+            <input id="subCount" type="number" min="1" placeholder="e.g., 5" style="width: 100%; padding: 8px; margin-bottom: 10px; box-sizing: border-box;">
+            <button onclick="generateInputs()" style="width: 100%; padding: 8px; background: #1e3c72; color: white; border: none; cursor: pointer;">Next</button>
+        </div>
+
+        <div id="step2" style="display: none; margin-top: 10px;">
+            <p>Enter marks for each subject:</p>
+            <div id="inputContainer"></div>
+            <button onclick="calc()" style="width: 100%; padding: 8px; background: #28a745; color: white; border: none; cursor: pointer; margin-top: 10px;">Calculate</button>
+        </div>
+
+        <div id="res" style="margin-top: 15px; font-weight: bold; white-space: pre-line;"></div>
+    </div>
+
+    <script>
+        function generateInputs() {
+            let count = parseInt(document.getElementById('subCount').value);
+            if (isNaN(count) || count < 1) return alert("Please enter a valid number of subjects.");
+
+            let container = document.getElementById('inputContainer');
+            container.innerHTML = ""; // Clear any previous inputs
+
+            // Generate "Subject 1", "Subject 2", etc.
+            for (let i = 1; i <= count; i++) {
+                container.innerHTML += `
+                    <div style="margin-bottom: 8px;">
+                        <label style="font-size: 13px;">Subject ${i}: </label>
+                        <input type="number" class="subject-mark" placeholder="Enter marks" style="width: 100%; padding: 6px; box-sizing: border-box;">
+                    </div>`;
+            }
+
+            document.getElementById('step1').style.display = 'none';
+            document.getElementById('step2').style.display = 'block';
+        }
+
+        function calc() {
+            let inputs = document.getElementsByClassName('subject-mark');
+            let arr = [];
+
+            for (let input of inputs) {
+                let val = parseFloat(input.value);
+                if (!isNaN(val)) arr.push(val);
+            }
+
+            if (!arr.length) return document.getElementById('res').innerText = "Please enter marks.";
+            
+            let total = arr.reduce((a, b) => a + b, 0);
+            let avg = total / arr.length;
+            let grade = avg >= 90 ? 'A+' : avg >= 80 ? 'A' : avg >= 70 ? 'B' : avg >= 60 ? 'C' : avg >= 50 ? 'D' : 'F';
+            let status = avg >= 40 ? "Pass" : "Fail";
+
+            document.getElementById('res').innerText = `Total: ${total}\nAverage: ${avg.toFixed(1)}%\nGrade: ${grade}\nStatus: ${status}`;
+        }
+    </script>
+
+</body>
+</html>
